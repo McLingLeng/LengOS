@@ -21,8 +21,10 @@ public final class LengOSClientMain {
 
     public static void main(final String[] args) throws Throwable {
         final LengPerClientRuntime runtime = LengPerClientRuntime.getOrCreate();
+        final var modLoader = new org.lengos.loader.LengOSMultiCoreModLoader(runtime.scheduler().computePool());
+        final var mods = modLoader.discoverAndValidateParallel(java.nio.file.Path.of("mods"));
         System.out.println("[LengOS] Booting Minecraft 26.2 with LengPer Client Runtime (workers="
-            + runtime.scheduler().computeWorkers() + ")");
+            + runtime.scheduler().computeWorkers() + ", mods=" + mods.size() + ")");
 
         final ClassLoader parent = LengOSClientMain.class.getClassLoader();
         final LengOSTransformingClassLoader loader = new LengOSTransformingClassLoader(new URL[0], parent);
